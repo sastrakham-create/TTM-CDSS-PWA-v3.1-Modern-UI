@@ -1,0 +1,26 @@
+{
+  "name": "TTM-CDSS v3 | เวชกรรมไทย: สตูดิโอกลไกการเกิดโรคและระบบช่วยตัดสินใจทางคลินิก",
+  "short_name": "TTM-CDSS",
+  "description": "สตูดิโอกลไกการเกิดโรคแบบภาพจำลองเคลื่อนไหวและระบบช่วยตัดสินใจทางคลินิกเวชกรรมไทย ครบ 5 ระบบ 16 กลุ่มโรค อ้างอิงกรมการแพทย์แผนไทยและการแพทย์ทางเลือก พ.ศ. 2568",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F9F7F2",
+  "theme_color": "#1B4332",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

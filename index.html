@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>TTM-CDSS v3.1 | เวชกรรมไทย: สตูดิโอกลไกการเกิดโรคและระบบช่วยตัดสินใจทางคลินิก</title>
+  <meta name="description" content="ระบบช่วยตัดสินใจทางคลินิกและสตูดิโอกลไกการเกิดโรคทางการแพทย์แผนไทย ครอบคลุม 5 กลุ่มระบบ 16 กลุ่มโรค อ้างอิงกรมการแพทย์แผนไทยและการแพทย์ทางเลือก พ.ศ. 2568">
+  <meta name="theme-color" content="#1B4332">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TTM-CDSS">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="./icon-192.png" alt="TTM-CDSS Logo">
+    <div>
+      <h1>TTM-CDSS v3.1</h1>
+      <p>สตูดิโอกลไกการเกิดโรค & ระบบช่วยตัดสินใจเวชกรรมไทย (5 ระบบ • 16 กลุ่มโรค)</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button id="btnInstall" class="btn-install">⬇ ติดตั้งแอป</button>
+    <div class="mode-pill" title="สลับโหมดแสดงผล">
+      <button id="modePro" class="active" onclick="setViewMode('pro')">Pro</button>
+      <button id="modePatient" onclick="setViewMode('patient')">ผู้ป่วย</button>
+    </div>
+  </div>
+</header>
+
+<nav class="bottom-nav">
+  <button class="active" data-tab="home" onclick="switchTab('home')"><span class="ico">🏠</span><span>หน้าหลัก</span></button>
+  <button data-tab="gates" onclick="switchTab('gates')"><span class="ico">🩺</span><span>ประเมิน 5 ด่าน</span></button>
+  <button data-tab="samutthan" onclick="switchTab('samutthan')"><span class="ico">🧭</span><span>สมุฏฐาน</span></button>
+  <button data-tab="formulary" onclick="switchTab('formulary')"><span class="ico">🌿</span><span>คลังยา/รสยา</span></button>
+  <button data-tab="osce" onclick="switchTab('osce')"><span class="ico">🎓</span><span>ฝึกสอบเคส</span></button>
+</nav>
+
+<main class="app-shell">
+
+  <!-- TAB 1: HOME / QUICK TRIAGE -->
+  <section id="tab-home" class="tab-pane active">
+    <section class="dashboard-hero" aria-label="เริ่มต้นใช้งาน TTM-CDSS">
+      <div class="dashboard-hero-copy">
+        <span class="dashboard-eyebrow">THAI TRADITIONAL MEDICINE • CLINICAL SUPPORT</span>
+        <h2>ระบบช่วยตัดสินใจทางคลินิก<br class="desktop-break"> การแพทย์แผนไทย</h2>
+        <p>เชื่อมโยงการคัดกรอง กลไกโรค สมุฏฐาน และความปลอดภัยในการใช้ยา<br class="desktop-break"> เพื่อสนับสนุนการประเมินอย่างเป็นขั้นตอน</p>
+        <div class="dashboard-actions">
+          <button class="dashboard-primary" type="button" onclick="switchTab('gates')"><span>＋</span> เริ่มประเมินผู้ป่วย</button>
+          <button class="dashboard-secondary" type="button" onclick="switchTab('samutthan')">เปิดเครื่องมือประเมินสมุฏฐาน <span>→</span></button>
+        </div>
+      </div>
+      <div class="dashboard-hero-mark" aria-hidden="true"><span>๔</span><small>ธาตุเจ้าเรือน</small><i>✦</i></div>
+      <div class="dashboard-stats" aria-label="ขอบเขตข้อมูลในระบบ">
+        <div><strong>5</strong><span>ระบบการประเมิน</span></div>
+        <div><strong>16</strong><span>กลุ่มอาการ/โรค</span></div>
+        <div><strong>60</strong><span>รายการยา</span></div>
+      </div>
+    </section>
+
+    <div class="card">
+      <div class="card-title">🔎 ค้นหาด่วนทั้ง 5 ระบบ (อาการ, ชื่อยา, รหัส ICD-10/U-Code, คัมภีร์)</div>
+      <input type="text" id="globalSearch" class="search-box" placeholder="พิมพ์ เช่น เรอเปรี้ยว, ไข้เพื่อปิตตะ, ลมปะกัง, U61.0, สะเก็ดเงิน, มธุเมโห, ยาห้าราก..." oninput="runGlobalSearch(this.value)">
+      <div id="globalSearchResults" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🩺 คลังกลไกการเกิดโรคและแผนผังเวชกรรมไทย (5 กลุ่มระบบ • 16 กลุ่มอาการ/โรค)</div>
+      <p class="subtitle">กด <strong>⚙️ ดูกลไกโรค</strong> เพื่อเข้าสู่สตูดิโอภาพจำลองโต้ตอบได้ทันที หรือกด <strong>ประเมิน 5 ด่าน</strong> เพื่อเริ่มคัดกรองตั้งแต่ Red Flag</p>
+      <div class="sys-pills" id="homeSystemPills"></div>
+      <div class="grid-2" id="diseaseGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📘 สัญลักษณ์มาตรฐานแผนผังคลินิก (กรมการแพทย์แผนไทยฯ พ.ศ. 2568)</div>
+      <div class="grid-2" style="font-size:0.86rem;">
+        <div>• <strong>เครื่องหมาย "/"</strong> = มีอาการใดอาการหนึ่งที่ระบุ</div>
+        <div>• <strong>สัญลักษณ์ "•"</strong> = ใช้ยาภายในกรอบร่วมกัน</div>
+        <div>• <strong>สัญลักษณ์ "☐"</strong> = เลือกใช้ 1 รายการ (ลำดับแรกเหมาะสมที่สุด)</div>
+        <div>• <strong>สัญลักษณ์ "!"</strong> = ยามีข้อห้ามใช้/ข้อควรระวังสำคัญ</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 5-GATE CLINICAL FLOW -->
+  <section id="tab-gates" class="tab-pane">
+    <div class="card" style="padding:12px 14px;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+        <div>
+          <span class="icd-badge" id="activeIcd">K30 / R10.1</span>
+          <strong id="activeDiseaseTitle" style="font-size:1.03rem; color:var(--primary);">กลุ่มอาการท้องอืด ท้องเฟ้อ</strong>
+        </div>
+        <select id="diseaseSwitcher" style="width:auto; min-width:240px; max-width:100%; padding:6px 10px;" onchange="selectDisease(this.value, false)"></select>
+      </div>
+      <div class="gate-bar">
+        <button class="gate-btn active" id="gbtn-1" onclick="setGate(1)">1. Red Flag</button>
+        <button class="gate-btn" id="gbtn-2" onclick="setGate(2)">2. กลไกโรค ✨</button>
+        <button class="gate-btn" id="gbtn-3" onclick="setGate(3)">3. แผนผังยา</button>
+        <button class="gate-btn" id="gbtn-4" onclick="setGate(4)">4. กรองยา</button>
+        <button class="gate-btn" id="gbtn-5" onclick="setGate(5)">5. สรุปผล</button>
+      </div>
+    </div>
+    <div id="gateContent"></div>
+  </section>
+
+  <!-- TAB 3: SAMUTTHAN & ASSESSMENT -->
+  <section id="tab-samutthan" class="tab-pane">
+    <div class="card">
+      <div class="card-title">🧭 เครื่องคำนวณสมุฏฐาน 5 ประการ (ตามตำราอ้างอิง พ.ศ. 2568)</div>
+      <div class="grid-2">
+        <div>
+          <label class="field-label">1. อายุสมุฏฐาน (อายุผู้ป่วย)</label>
+          <select id="calcAge" onchange="computeSamutthan()">
+            <option value="0-8">แรกเกิด – 8 ปี (ปฐมวัยตอนต้น)</option>
+            <option value="8-16">8 – 16 ปี (ปฐมวัยตอนปลาย)</option>
+            <option value="16-32" selected>16 – 32 ปี (มัชฌิมวัย)</option>
+            <option value="32+">มากกว่า 32 ปีขึ้นไป (ปัจฉิมวัย)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">2. กาลสมุฏฐาน (ช่วงเวลาที่อาการกำเริบ)</label>
+          <select id="calcTime" onchange="computeSamutthan()">
+            <option value="t1">06.00–10.00 น. / 18.00–22.00 น. (กาล 3: เสมหะ)</option>
+            <option value="t2" selected>10.00–14.00 น. / 22.00–02.00 น. (กาล 3: ปิตตะ)</option>
+            <option value="t3">14.00–18.00 น. / 02.00–06.00 น. (กาล 3: วาตะ)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">3. อุตุสมุฏฐาน (ฤดู 3)</label>
+          <select id="calcSeason" onchange="computeSamutthan()">
+            <option value="summer">คิมหันตฤดู (ฤดูร้อน: แรม 1 ค่ำ เดือน 4 – แรม 1 ค่ำ เดือน 8)</option>
+            <option value="rainy" selected>วัสสานะฤดู (ฤดูฝน: แรม 1 ค่ำ เดือน 8 – แรม 1 ค่ำ เดือน 12)</option>
+            <option value="winter">เหมันตฤดู (ฤดูหนาว: แรม 1 ค่ำ เดือน 12 – แรม 1 ค่ำ เดือน 4)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">4. ประเทศสมุฏฐาน (ถิ่นที่เกิด/ที่อยู่)</label>
+          <select id="calcGeo" onchange="computeSamutthan()">
+            <option value="high">ที่สูง/เนินเขา (ประเทศร้อน)</option>
+            <option value="sand" selected>น้ำกรวดทราย (ประเทศอุ่น)</option>
+            <option value="mud">น้ำฝนเปือกตม (ประเทศเย็น)</option>
+            <option value="salt">น้ำเค็มเปือกตม (ประเทศหนาว)</option>
+          </select>
+        </div>
+      </div>
+      <div id="samutthanResult" class="alert-box alert-safe" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="split-view">
+      <div class="card">
+        <div class="card-title">🌡️ แผนที่ตรวจความร้อนสถิต 9 ส่วน (กดที่ส่วนร่างกาย)</div>
+        <p class="subtitle">แบ่งร่างกายด้านบน 5 คืบ และด้านล่าง 4 คืบ เพื่อประเมินความสมดุลของเตโชและวาโยทั่วร่างกาย</p>
+        <div class="svg-stage-card" style="text-align:center;">
+          <svg viewBox="0 0 220 340" style="max-height:300px; width:auto;">
+            <rect class="heat-zone" x="85" y="10" width="50" height="30" rx="14" fill="#E76F51" onclick="showHeatZone(1)"/>
+            <text x="110" y="29" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">1</text>
+            <rect class="heat-zone" x="92" y="42" width="36" height="22" rx="6" fill="#EC815E" onclick="showHeatZone(2)"/>
+            <text x="110" y="57" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">2</text>
+            <rect class="heat-zone" x="65" y="66" width="90" height="36" rx="10" fill="#F0946E" onclick="showHeatZone(3)"/>
+            <text x="110" y="88" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">3 (อก-ลิ้นปี่)</text>
+            <rect class="heat-zone" x="68" y="104" width="84" height="34" rx="8" fill="#F4A261" onclick="showHeatZone(4)"/>
+            <text x="110" y="125" text-anchor="middle" fill="#1B4332" font-size="11" font-weight="bold">4 (ลิ้นปี่-สะดือ)</text>
+            <rect class="heat-zone" x="66" y="140" width="88" height="36" rx="10" fill="#E9C46A" onclick="showHeatZone(5)"/>
+            <text x="110" y="162" text-anchor="middle" fill="#1B4332" font-size="11" font-weight="bold">5 (สะดือ-ตะคาก)</text>
+            <rect class="heat-zone" x="68" y="178" width="38" height="36" rx="8" fill="#95D5B2" onclick="showHeatZone(6)"/>
+            <rect class="heat-zone" x="114" y="178" width="38" height="36" rx="8" fill="#95D5B2" onclick="showHeatZone(6)"/>
+            <text x="110" y="200" text-anchor="middle" fill="#1B4332" font-size="11" font-weight="bold">6</text>
+            <rect class="heat-zone" x="70" y="216" width="36" height="36" rx="8" fill="#74C69D" onclick="showHeatZone(7)"/>
+            <rect class="heat-zone" x="114" y="216" width="36" height="36" rx="8" fill="#74C69D" onclick="showHeatZone(7)"/>
+            <text x="110" y="238" text-anchor="middle" fill="#1B4332" font-size="11" font-weight="bold">7 (เข่า)</text>
+            <rect class="heat-zone" x="72" y="254" width="34" height="36" rx="8" fill="#52B788" onclick="showHeatZone(8)"/>
+            <rect class="heat-zone" x="114" y="254" width="34" height="36" rx="8" fill="#52B788" onclick="showHeatZone(8)"/>
+            <text x="110" y="276" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">8</text>
+            <rect class="heat-zone" x="70" y="292" width="36" height="34" rx="8" fill="#40916C" onclick="showHeatZone(9)"/>
+            <rect class="heat-zone" x="114" y="292" width="36" height="34" rx="8" fill="#40916C" onclick="showHeatZone(9)"/>
+            <text x="110" y="313" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">9 (เท้า)</text>
+          </svg>
+        </div>
+        <div id="heatZoneInfo" class="alert-box alert-warn" style="margin-top:10px;">
+          กดเลือกส่วนที่ 1–9 บนภาพเพื่อดูขอบเขตและการแปลผลความร้อนสถิต
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-title">💓 การจับชีพจรแบบตรีธาตุ 3 ตำแหน่ง (นทีวิชญาณ)</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ตำแหน่ง</th><th>ตรีธาตุ</th><th>ลักษณะคติชีพจรเมื่อกำเริบ</th></tr></thead>
+              <tbody>
+                <tr><td><strong>ตำแหน่งที่ 1</strong><br>(คลื่นกระทบแรก)</td><td><span class="tag tag-wind">วาตะ (ลม)</span></td><td>เรียวเล็ก คดเคี้ยว เต้น-หยุด คล้ายงูเลื้อย/ปลิงคืบ (คุมจังหวะ)</td></tr>
+                <tr><td><strong>ตำแหน่งที่ 2</strong><br>(คลื่นสะท้อนสูง)</td><td><span class="tag tag-fire">ปิตตะ (ไฟ)</span></td><td>แหลมคม พุ่งขึ้นลงว่องไว เต้นเร็ว คล้ายกบ/นกกระจอกกระโดด (คุมความเร็ว)</td></tr>
+                <tr><td><strong>ตำแหน่งที่ 3</strong><br>(คลื่นเหลือค้าง)</td><td><span class="tag tag-water">เสมหะ (น้ำ/ดิน)</span></td><td>ใหญ่เต็มเส้น หนักแน่น แช่มช้า คล้ายห่าน/ช้างเดิน (คุมขนาด)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">📋 เช็กลิสต์มูลเหตุการเกิดโรค 12 ประการ</div>
+          <div id="etiologyList" style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:0.83rem;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: FORMULARY & TASTES -->
+  <section id="tab-formulary" class="tab-pane">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <div class="card-title" style="margin:0;">🌿 คลังยาสมุนไพรกลางครบ 5 ระบบ (Single Source of Truth)</div>
+        <span class="icd-badge" id="formularyCount" style="margin:0;"></span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <input type="text" id="drugSearch" class="search-box" style="flex:1; min-width:200px;" placeholder="ค้นหาชื่อยา, รสยา, ข้อบ่งใช้, น้ำกระสายยา..." oninput="renderFormulary()">
+        <select id="drugFilter" style="width:auto; min-width:195px;" onchange="renderFormulary()">
+          <option value="all">ทุกกลุ่มระบบ (5 ระบบ)</option>
+          <option value="gi">🍽️ ระบบทางเดินอาหาร (GI)</option>
+          <option value="resp">🫁 ระบบทางเดินหายใจและไข้</option>
+          <option value="neuro_msk">🦴 ระบบประสาท ลม ปวดเมื่อย และ IMC</option>
+          <option value="skin">🩹 ระบบผิวหนังและสะเก็ดเงิน</option>
+          <option value="ncd">❤️‍🩹 โรคเรื้อรังและนอนไม่หลับ</option>
+          <option value="bookmarked">⭐ เฉพาะที่ปักหมุด</option>
+        </select>
+      </div>
+      <div id="formularyList" class="grid-2"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚖️ หลักรสยา 3 รสประธาน และ 9+1 รส เชื่อมโยงธาตุ 4</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>รสยา</th><th>สรรพคุณตามคัมภีร์</th><th>ธาตุที่เหมาะนำไปแก้</th></tr></thead>
+          <tbody>
+            <tr><td><strong>รสร้อน</strong> (เบญจกูล ตรีกฎก ขิง)</td><td>แก้ทางวาโย ปลุกไฟธาตุ ขับลม</td><td><span class="tag tag-wind">วาโยพิการ</span></td></tr>
+            <tr><td><strong>รสเย็น</strong> (ใบไม้ไม่ร้อน เกสร ถ่าน)</td><td>แก้ทางเตโช ดับพิษร้อน กำเดา</td><td><span class="tag tag-fire">เตโชพิการ</span></td></tr>
+            <tr><td><strong>รสสุขุม</strong> (โกฐ เทียน กฤษณา ยาหอม)</td><td>แก้ทางโลหิต ลมกองละเอียด</td><td><span class="tag tag-wind">วาโย</span> / โลหิต</td></tr>
+            <tr><td><strong>รสฝาด</strong></td><td>สมานแผล ปิดธาตุ หยุดท้องเสีย</td><td><span class="tag tag-earth">ปถวีพิการ</span></td></tr>
+            <tr><td><strong>รสหวาน / รสมัน / รสเค็ม</strong></td><td>ซึมซาบเนื้อ / แก้เส้นเอ็น / ซาบผิวหนัง สลายเสมหะ</td><td><span class="tag tag-earth">ปถวีพิการ</span></td></tr>
+            <tr><td><strong>รสขม / รสเปรี้ยว / รสเมาเบื่อ</strong></td><td>แก้โลหิต-ดี / กัดเสมหะ / แก้พิษน้ำเหลือง</td><td><span class="tag tag-water">อาโปพิการ</span></td></tr>
+            <tr><td><strong>รสเผ็ดร้อน</strong></td><td>แก้ลม กระจายลมกองหยาบ</td><td><span class="tag tag-wind">วาโยพิการ</span></td></tr>
+            <tr><td><strong>รสหอมเย็น / รสจืด</strong></td><td>บำรุงหัวใจ / ขับปัสสาวะ ลดความร้อน</td><td><span class="tag tag-fire">เตโชพิการ</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: OSCE CASE DRILL -->
+  <section id="tab-osce" class="tab-pane">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+        <div class="card-title" style="margin:0;">🎓 โหมดฝึกสอบเคสคลินิกครบ 5 ระบบ (OSCE Case Drill)</div>
+        <span class="icd-badge" id="osceScoreBadge" style="margin:0;">คะแนนรวม: 0 / 12</span>
+      </div>
+      <p class="subtitle">ฝึกคัดกรอง Red Flag, วิเคราะห์สมุฏฐาน, เลือกยาอันดับแรก (First-line) และตรวจสอบข้อห้ามใช้/อันตรกิริยา</p>
+      <div class="sys-pills" id="osceFilterPills"></div>
+      <div id="osceContainer"></div>
+      <button class="btn btn-outline btn-sm" onclick="resetOsce()">🔄 เริ่มทำแบบทดสอบใหม่ทั้งหมด</button>
+    </div>
+  </section>
+
+  <footer class="credit">
+    <strong>TTM-CDSS PWA v3.1</strong> — พัฒนาและออกแบบระบบโดย <strong>นายศาสตรา คำมุลตรี พท.ม.</strong> แพทย์แผนไทยปฏิบัติการ โรงพยาบาลพังโคน<br>
+    อ้างอิง: กรมการแพทย์แผนไทยและการแพทย์ทางเลือก กระทรวงสาธารณสุข (ฉบับ พ.ศ. 2568) และคู่มือ CPG เขตสุขภาพที่ 3
+  </footer>
+</main>
+
+<!-- Glossary / Drug Modal -->
+<div id="infoModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <strong id="modalTitle" style="font-size:1.05rem; color:var(--primary);">รายละเอียด</strong>
+      <button class="btn btn-sm btn-outline" onclick="closeModal()">✕ ปิด</button>
+    </div>
+    <div id="modalBody" style="font-size:0.9rem;"></div>
+  </div>
+</div>
+
+<script src="./data-herbs.js"></script>
+<script src="./data-diseases.js"></script>
+<script src="./patho-studio.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
